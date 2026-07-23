@@ -1,0 +1,124 @@
+# HELP pgwu_kafka_messages_consumed_total Total number of messages consumed by Kafka
+# TYPE pgwu_kafka_messages_consumed_total counter
+pgwu_kafka_messages_consumed_total{message_type="CREATE_GTPU_SESSION",topic="tun0"} 1
+pgwu_kafka_messages_consumed_total{message_type="PGW_HEARTBEAT_REQUEST",topic="tun0"} 5
+pgwu_kafka_messages_consumed_total{message_type="PGW_HEARTBEAT_REQUEST",topic="ggsn_up_exclusive"} 5
+pgwu_kafka_messages_consumed_total{message_type="DELETE_UP_SESSION",topic="ggsn_up_exclusive"} 1
+# HELP pgwu_kafka_messages_processed_total Total number of messages processed successfully by Kafka
+# TYPE pgwu_kafka_messages_processed_total counter
+pgwu_kafka_messages_processed_total{message_type="CREATE_GTPU_SESSION",topic="tun0"} 1
+pgwu_kafka_messages_processed_total{message_type="PGW_HEARTBEAT_REQUEST",topic="tun0"} 5
+pgwu_kafka_messages_processed_total{message_type="PGW_HEARTBEAT_REQUEST",topic="ggsn_up_exclusive"} 5
+pgwu_kafka_messages_processed_total{message_type="DELETE_UP_SESSION",topic="ggsn_up_exclusive"} 1
+# HELP pgwu_kafka_messages_produced_total Total number of messages produced by Kafka
+# TYPE pgwu_kafka_messages_produced_total counter
+pgwu_kafka_messages_produced_total{failure_reason="none",message_type="PGW_HEARTBEAT_REQUEST",status="success",topic="tun0"} 5
+pgwu_kafka_messages_produced_total{failure_reason="none",message_type="CREATE_GTPU_SESSION_RESPONSE",status="success",topic="ggsn_cp_exclusive"} 1
+pgwu_kafka_messages_produced_total{failure_reason="none",message_type="PGW_HEARTBEAT_REQUEST",status="success",topic="ggsn_up_exclusive"} 5
+pgwu_kafka_messages_produced_total{failure_reason="none",message_type="DELETE_UP_SESSION_RESPONSE",status="success",topic="ggsn_cp_exclusive"} 1
+# HELP pgwu_database_operations_total Total number of database operations performed
+# TYPE pgwu_database_operations_total counter
+pgwu_database_operations_total{operation="bulk_delete"} 2
+pgwu_database_operations_total{operation="touch"} 32
+pgwu_database_operations_total{operation="bulk_create_counter"} 1
+pgwu_database_operations_total{operation="bulk_update_counter"} 190
+pgwu_database_operations_total{operation="bulk_upsert"} 1
+pgwu_database_operations_total{operation="select"} 4
+pgwu_database_operations_total{operation="update_counter"} 1
+pgwu_database_operations_total{operation="bulk_touch"} 238
+# HELP pgwu_database_lookups_total Total number of database lookups performed
+# TYPE pgwu_database_lookups_total counter
+pgwu_database_lookups_total{lookup_type="dn_to_main",result="not_found"} 1
+pgwu_database_lookups_total{lookup_type="main_doc",result="not_found"} 2
+pgwu_database_lookups_total{lookup_type="session_id_to_main",result="not_found"} 1
+# HELP pgwu_counter_update_total Total number of counter updates performed
+# TYPE pgwu_counter_update_total counter
+pgwu_counter_update_total{counter_type="used_bytes_counter"} 381
+# HELP pgwu_echo_requests_total Number of echo requests
+# TYPE pgwu_echo_requests_total counter
+pgwu_echo_requests_total{interface="127.0.0.19"} 0
+pgwu_echo_requests_total{interface="127.0.0.16"} 0
+# HELP pgwu_dn_in_packets_total Total number of packets read
+# TYPE pgwu_dn_in_packets_total counter
+pgwu_dn_in_packets_total{interface="tun0"} 195
+# HELP pgwu_dn_in_bytes_total Total number of bytes read
+# TYPE pgwu_dn_in_bytes_total counter
+pgwu_dn_in_bytes_total{interface="tun0"} 16348
+# HELP pgwu_dn_out_packets_total Total number of packets written
+# TYPE pgwu_dn_out_packets_total counter
+pgwu_dn_out_packets_total{interface="tun0"} 191
+# HELP pgwu_dn_failed_out_packets_total Total number of packets written that failed
+# TYPE pgwu_dn_failed_out_packets_total counter
+pgwu_dn_failed_out_packets_total{interface="tun0"} 0
+# HELP pgwu_dn_out_bytes_total Total number of bytes written
+# TYPE pgwu_dn_out_bytes_total counter
+pgwu_dn_out_bytes_total{interface="tun0"} 16044
+# HELP pgwu_dn_dropped_no_buffers_packets_total Total number of packets dropped due to no buffers
+# TYPE pgwu_dn_dropped_no_buffers_packets_total counter
+pgwu_dn_dropped_no_buffers_packets_total{interface="tun0"} 0
+# HELP pgwu_gtpu_in_packets_total Total number of packets read
+# TYPE pgwu_gtpu_in_packets_total counter
+pgwu_gtpu_in_packets_total{interface="127.0.0.19"} 0
+pgwu_gtpu_in_packets_total{interface="127.0.0.16"} 191
+# HELP pgwu_gtpu_in_bytes_total Total number of bytes read
+# TYPE pgwu_gtpu_in_bytes_total counter
+pgwu_gtpu_in_bytes_total{interface="127.0.0.19"} 0
+pgwu_gtpu_in_bytes_total{interface="127.0.0.16"} 17572
+# HELP pgwu_gtpu_out_packets_total Total number of packets written
+# TYPE pgwu_gtpu_out_packets_total counter
+pgwu_gtpu_out_packets_total{interface="127.0.0.19"} 0
+pgwu_gtpu_out_packets_total{interface="127.0.0.16"} 191
+# HELP pgwu_gtpu_failed_out_packets_total Total number of packets written that failed
+# TYPE pgwu_gtpu_failed_out_packets_total counter
+pgwu_gtpu_failed_out_packets_total{interface="127.0.0.19"} 0
+pgwu_gtpu_failed_out_packets_total{interface="127.0.0.16"} 0
+# HELP pgwu_gtpu_out_bytes_total Total number of bytes written
+# TYPE pgwu_gtpu_out_bytes_total counter
+pgwu_gtpu_out_bytes_total{interface="127.0.0.19"} 0
+pgwu_gtpu_out_bytes_total{interface="127.0.0.16"} 18336
+# HELP pgwu_gtpu_dropped_no_buffers_packets_total Total number of packets dropped due to no buffers
+# TYPE pgwu_gtpu_dropped_no_buffers_packets_total counter
+pgwu_gtpu_dropped_no_buffers_packets_total{interface="127.0.0.19"} 0
+pgwu_gtpu_dropped_no_buffers_packets_total{interface="127.0.0.16"} 0
+# HELP pgwu_tc_api_calls_total Number of API calls
+# TYPE pgwu_tc_api_calls_total counter
+pgwu_tc_api_calls_total{interface="tun0",status="success",type="delete_filter"} 2
+pgwu_tc_api_calls_total{interface="tun0",status="success",type="create_filter"} 2
+pgwu_tc_api_calls_total{interface="tun0",status="success",type="delete_class"} 1
+pgwu_tc_api_calls_total{interface="tun0",status="success",type="create_qdisc"} 2
+pgwu_tc_api_calls_total{interface="tun0",status="success",type="create_class"} 2
+# HELP pgwu_active_sessions Number of active sessions
+# TYPE pgwu_active_sessions gauge
+pgwu_active_sessions{apn="internet",generation="4G"} 0
+# HELP pgwu_tc_class_count Number of active TC classes
+# TYPE pgwu_tc_class_count gauge
+pgwu_tc_class_count{interface="tun0"} 1
+# HELP pgwu_tc_filter_count Number of active TC filters
+# TYPE pgwu_tc_filter_count gauge
+pgwu_tc_filter_count{direction="egress",interface="tun0"} 0
+pgwu_tc_filter_count{direction="ingress",interface="tun0"} 0
+# HELP pgwu_downlink_packet_processing_time Downlink packet processing time histogram
+# TYPE pgwu_downlink_packet_processing_time histogram
+pgwu_downlink_packet_processing_time_count 191
+pgwu_downlink_packet_processing_time_sum 0.016653
+pgwu_downlink_packet_processing_time_bucket{le="0.0005"} 190
+pgwu_downlink_packet_processing_time_bucket{le="0.001"} 191
+pgwu_downlink_packet_processing_time_bucket{le="0.005"} 191
+pgwu_downlink_packet_processing_time_bucket{le="0.01"} 191
+pgwu_downlink_packet_processing_time_bucket{le="0.05"} 191
+pgwu_downlink_packet_processing_time_bucket{le="0.1"} 191
+pgwu_downlink_packet_processing_time_bucket{le="+Inf"} 191
+# HELP pgwu_uplink_packet_processing_time Uplink packet processing time histogram
+# TYPE pgwu_uplink_packet_processing_time histogram
+pgwu_uplink_packet_processing_time_count 191
+pgwu_uplink_packet_processing_time_sum 0.02109300000000001
+pgwu_uplink_packet_processing_time_bucket{le="0.0005"} 191
+pgwu_uplink_packet_processing_time_bucket{le="0.001"} 191
+pgwu_uplink_packet_processing_time_bucket{le="0.005"} 191
+pgwu_uplink_packet_processing_time_bucket{le="0.01"} 191
+pgwu_uplink_packet_processing_time_bucket{le="0.05"} 191
+pgwu_uplink_packet_processing_time_bucket{le="0.1"} 191
+pgwu_uplink_packet_processing_time_bucket{le="+Inf"} 191
+# HELP pgwu_node Process info
+# TYPE pgwu_node gauge
+pgwu_node_info{commit="41489d47",node_type="PGW-U"} 1

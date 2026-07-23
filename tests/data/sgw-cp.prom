@@ -1,0 +1,62 @@
+# HELP sgwc_kafka_messages_consumed_total Total number of messages consumed by Kafka
+# TYPE sgwc_kafka_messages_consumed_total counter
+sgwc_kafka_messages_consumed_total{message_type="GTP_MESSAGE",topic="sgw_cp_exclusive"} 2
+sgwc_kafka_messages_consumed_total{message_type="GTP_MESSAGE",topic="sgw_cp"} 3
+sgwc_kafka_messages_consumed_total{message_type="USER_PLANE_BEARER_RESPONSE",topic="sgw_cp_exclusive"} 3
+# HELP sgwc_kafka_messages_processed_total Total number of messages processed successfully by Kafka
+# TYPE sgwc_kafka_messages_processed_total counter
+sgwc_kafka_messages_processed_total{message_type="GTP_MESSAGE",topic="sgw_cp_exclusive"} 2
+sgwc_kafka_messages_processed_total{message_type="GTP_MESSAGE",topic="sgw_cp"} 3
+sgwc_kafka_messages_processed_total{message_type="USER_PLANE_BEARER_RESPONSE",topic="sgw_cp_exclusive"} 3
+# HELP sgwc_kafka_messages_produced_total Total number of messages produced by Kafka
+# TYPE sgwc_kafka_messages_produced_total counter
+sgwc_kafka_messages_produced_total{failure_reason="none",message_type="GTP_MESSAGE",status="success",topic="gtp_broker_1553967130"} 3
+sgwc_kafka_messages_produced_total{failure_reason="none",message_type="USER_PLANE_BEARER_REQUEST",status="success",topic="sgw_up"} 1
+sgwc_kafka_messages_produced_total{failure_reason="none",message_type="USER_PLANE_BEARER_REQUEST",status="success",topic="sgw_up_127.0.0.14"} 3
+sgwc_kafka_messages_produced_total{failure_reason="none",message_type="GTP_MESSAGE",status="success",topic="gtp_broker"} 2
+# HELP sgwc_database_operations_total Total number of database operations performed
+# TYPE sgwc_database_operations_total counter
+sgwc_database_operations_total{operation="delete"} 3
+sgwc_database_operations_total{operation="update_counter"} 2
+sgwc_database_operations_total{operation="upsert"} 5
+sgwc_database_operations_total{operation="select"} 5
+# HELP sgwc_database_lookups_total Total number of database lookups performed
+# TYPE sgwc_database_lookups_total counter
+sgwc_database_lookups_total{lookup_type="main_doc",result="found"} 2
+sgwc_database_lookups_total{lookup_type="main_doc",result="not_found"} 1
+sgwc_database_lookups_total{lookup_type="s11c_to_main",result="found"} 2
+# HELP sgwc_counter_update_total Total number of counter updates performed
+# TYPE sgwc_counter_update_total counter
+sgwc_counter_update_total{counter_type="teid_counter"} 2
+# HELP sgwc_create_session_requests_received_total Number of create session requests received by SGW-C
+# TYPE sgwc_create_session_requests_received_total counter
+sgwc_create_session_requests_received_total 1
+# HELP sgwc_create_session_successes_total Number of create session requests successfully processed by SGW-C
+# TYPE sgwc_create_session_successes_total counter
+sgwc_create_session_successes_total 1
+# HELP sgwc_up_downlink_data_notifications_received_total Number of downlink notifications received from SGW-U
+# TYPE sgwc_up_downlink_data_notifications_received_total counter
+sgwc_up_downlink_data_notifications_received_total 0
+# HELP sgwc_mme_downlink_data_notifications_sent_total Number of downlink notifications sent to MME
+# TYPE sgwc_mme_downlink_data_notifications_sent_total counter
+sgwc_mme_downlink_data_notifications_sent_total 0
+# HELP sgwc_ue_contexts Number of UE contexts. This only counts new contexts created after restart.
+# TYPE sgwc_ue_contexts gauge
+sgwc_ue_contexts 0
+# HELP sgwc_active_sessions Number of active sessions
+# TYPE sgwc_active_sessions gauge
+sgwc_active_sessions{apn="internet"} 0
+# HELP sgwc_create_session_tx_seconds Create session processing time histogram
+# TYPE sgwc_create_session_tx_seconds histogram
+sgwc_create_session_tx_seconds_count 1
+sgwc_create_session_tx_seconds_sum 1.564522
+sgwc_create_session_tx_seconds_bucket{le="0.01"} 0
+sgwc_create_session_tx_seconds_bucket{le="0.1"} 0
+sgwc_create_session_tx_seconds_bucket{le="0.5"} 0
+sgwc_create_session_tx_seconds_bucket{le="1"} 0
+sgwc_create_session_tx_seconds_bucket{le="5"} 1
+sgwc_create_session_tx_seconds_bucket{le="10"} 1
+sgwc_create_session_tx_seconds_bucket{le="+Inf"} 1
+# HELP sgwc_node Process info
+# TYPE sgwc_node gauge
+sgwc_node_info{commit="41489d47",node_type="SGW-C"} 1

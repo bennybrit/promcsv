@@ -1,0 +1,32 @@
+[Unit]
+Description=promcsv - Prometheus metrics to CSV exporter
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+WatchdogSec=900
+ExecStart=/usr/local/bin/promcsv -c /etc/promcsv/config.yaml
+User=promcsv
+Group=promcsv
+Restart=on-failure
+RestartSec=10
+RestartPreventExitStatus=2
+TimeoutStopSec=30
+SyslogIdentifier=promcsv
+EnvironmentFile=-/etc/promcsv/env
+
+# Hardening (supported by systemd 239 on Rocky 8)
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LogsDirectory=promcsv
+ReadWritePaths=/var/data/promcsv
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promcsv"
+version = "1.3.0"
+description = "Scrape Prometheus endpoints and export per-target CSV files, with optional upload to S3 or SFTP"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Benny Brit", email = "benny.brit@gmail.com" },
+]
+keywords = ["prometheus", "metrics", "csv", "export", "exporter", "s3", "sftp"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: No Input/Output (Daemon)",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Monitoring",
+    "Topic :: System :: Networking :: Monitoring",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "requests>=2.25",
+    "PyYAML>=5.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/bennybrit/promcsv.git"
+Repository = "https://github.com/bennybrit/promcsv.git"
+
+[project.optional-dependencies]
+s3 = ["boto3>=1.26"]
+sftp = ["paramiko>=3.4"]
+dev = ["pytest>=7", "pytest-cov>=4"]
+
+[project.scripts]
+promcsv = "promcsv.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: long-running tests (soak); excluded from the default run",
+]

@@ -1,0 +1,97 @@
+# HELP sgwu_kafka_messages_consumed_total Total number of messages consumed by Kafka
+# TYPE sgwu_kafka_messages_consumed_total counter
+sgwu_kafka_messages_consumed_total{message_type="USER_PLANE_BEARER_REQUEST",topic="sgw_up_exclusive"} 3
+sgwu_kafka_messages_consumed_total{message_type="USER_PLANE_BEARER_REQUEST",topic="sgw_up"} 1
+# HELP sgwu_kafka_messages_processed_total Total number of messages processed successfully by Kafka
+# TYPE sgwu_kafka_messages_processed_total counter
+sgwu_kafka_messages_processed_total{message_type="USER_PLANE_BEARER_REQUEST",topic="sgw_up_exclusive"} 3
+sgwu_kafka_messages_processed_total{message_type="USER_PLANE_BEARER_REQUEST",topic="sgw_up"} 1
+# HELP sgwu_kafka_messages_produced_total Total number of messages produced by Kafka
+# TYPE sgwu_kafka_messages_produced_total counter
+sgwu_kafka_messages_produced_total{failure_reason="none",message_type="USER_PLANE_BEARER_RESPONSE",status="success",topic="sgw_cp_127.0.0.12"} 3
+# HELP sgwu_database_operations_total Total number of database operations performed
+# TYPE sgwu_database_operations_total counter
+sgwu_database_operations_total{operation="delete"} 3
+sgwu_database_operations_total{operation="upsert"} 6
+# HELP sgwu_s5u_in_packets_total Total number of packets read
+# TYPE sgwu_s5u_in_packets_total counter
+sgwu_s5u_in_packets_total{interface="127.0.0.14"} 191
+# HELP sgwu_s5u_in_bytes_total Total number of bytes read
+# TYPE sgwu_s5u_in_bytes_total counter
+sgwu_s5u_in_bytes_total{interface="127.0.0.14"} 18336
+# HELP sgwu_s5u_out_packets_total Total number of packets written
+# TYPE sgwu_s5u_out_packets_total counter
+sgwu_s5u_out_packets_total{interface="127.0.0.14"} 191
+# HELP sgwu_s5u_failed_out_packets_total Total number of packets written that failed
+# TYPE sgwu_s5u_failed_out_packets_total counter
+sgwu_s5u_failed_out_packets_total{interface="127.0.0.14"} 0
+# HELP sgwu_s5u_out_bytes_total Total number of bytes written
+# TYPE sgwu_s5u_out_bytes_total counter
+sgwu_s5u_out_bytes_total{interface="127.0.0.14"} 17572
+# HELP sgwu_s5u_dropped_no_buffers_packets_total Total number of packets dropped due to no buffers
+# TYPE sgwu_s5u_dropped_no_buffers_packets_total counter
+sgwu_s5u_dropped_no_buffers_packets_total{interface="127.0.0.14"} 0
+# HELP sgwu_s1u_in_packets_total Total number of packets read
+# TYPE sgwu_s1u_in_packets_total counter
+sgwu_s1u_in_packets_total{interface="192.0.2.32"} 191
+# HELP sgwu_s1u_in_bytes_total Total number of bytes read
+# TYPE sgwu_s1u_in_bytes_total counter
+sgwu_s1u_in_bytes_total{interface="192.0.2.32"} 17572
+# HELP sgwu_s1u_out_packets_total Total number of packets written
+# TYPE sgwu_s1u_out_packets_total counter
+sgwu_s1u_out_packets_total{interface="192.0.2.32"} 191
+# HELP sgwu_s1u_failed_out_packets_total Total number of packets written that failed
+# TYPE sgwu_s1u_failed_out_packets_total counter
+sgwu_s1u_failed_out_packets_total{interface="192.0.2.32"} 0
+# HELP sgwu_s1u_out_bytes_total Total number of bytes written
+# TYPE sgwu_s1u_out_bytes_total counter
+sgwu_s1u_out_bytes_total{interface="192.0.2.32"} 18336
+# HELP sgwu_s1u_dropped_no_buffers_packets_total Total number of packets dropped due to no buffers
+# TYPE sgwu_s1u_dropped_no_buffers_packets_total counter
+sgwu_s1u_dropped_no_buffers_packets_total{interface="192.0.2.32"} 0
+# HELP sgwu_n3_proxy_ul_packets_total Number of uplink packets forwarded as n3 proxy from UPF to gNB
+# TYPE sgwu_n3_proxy_ul_packets_total counter
+sgwu_n3_proxy_ul_packets_total 0
+# HELP sgwu_n3_proxy_dl_packets_total Number of downlink packets forwarded as n3 proxy from gNB to UPF
+# TYPE sgwu_n3_proxy_dl_packets_total counter
+sgwu_n3_proxy_dl_packets_total 0
+# HELP sgwu_buffered_packets_total Number of buffered packets
+# TYPE sgwu_buffered_packets_total gauge
+sgwu_buffered_packets_total 0
+# HELP sgwu_dl_notifications_sent_total Number of downlink notifications sent
+# TYPE sgwu_dl_notifications_sent_total gauge
+sgwu_dl_notifications_sent_total 0
+# HELP sgwu_dl_notifications_ack_received_total Number of downlink notifications ack received
+# TYPE sgwu_dl_notifications_ack_received_total gauge
+sgwu_dl_notifications_ack_received_total 0
+# HELP sgwu_active_sessions Number of active sessions
+# TYPE sgwu_active_sessions gauge
+sgwu_active_sessions 0
+# HELP sgwu_active_bearers Number of active bearers
+# TYPE sgwu_active_bearers gauge
+sgwu_active_bearers 0
+# HELP sgwu_uplink_packet_processing_seconds SGW-U downlink packet processing time
+# TYPE sgwu_uplink_packet_processing_seconds histogram
+sgwu_uplink_packet_processing_seconds_count 191
+sgwu_uplink_packet_processing_seconds_sum 0.01982199999999999
+sgwu_uplink_packet_processing_seconds_bucket{le="0.0005"} 189
+sgwu_uplink_packet_processing_seconds_bucket{le="0.001"} 190
+sgwu_uplink_packet_processing_seconds_bucket{le="0.005"} 191
+sgwu_uplink_packet_processing_seconds_bucket{le="0.01"} 191
+sgwu_uplink_packet_processing_seconds_bucket{le="0.05"} 191
+sgwu_uplink_packet_processing_seconds_bucket{le="0.1"} 191
+sgwu_uplink_packet_processing_seconds_bucket{le="+Inf"} 191
+# HELP sgwu_downlink_packet_processing_seconds SGW-U downlink packet processing time
+# TYPE sgwu_downlink_packet_processing_seconds histogram
+sgwu_downlink_packet_processing_seconds_count 191
+sgwu_downlink_packet_processing_seconds_sum 0.02155400000000001
+sgwu_downlink_packet_processing_seconds_bucket{le="0.0005"} 189
+sgwu_downlink_packet_processing_seconds_bucket{le="0.001"} 189
+sgwu_downlink_packet_processing_seconds_bucket{le="0.005"} 190
+sgwu_downlink_packet_processing_seconds_bucket{le="0.01"} 191
+sgwu_downlink_packet_processing_seconds_bucket{le="0.05"} 191
+sgwu_downlink_packet_processing_seconds_bucket{le="0.1"} 191
+sgwu_downlink_packet_processing_seconds_bucket{le="+Inf"} 191
+# HELP sgwu_node Process info
+# TYPE sgwu_node gauge
+sgwu_node_info{commit="41489d47",node_type="SGW-U"} 1

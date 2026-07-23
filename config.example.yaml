@@ -1,0 +1,146 @@
+# =============================================================================
+# promcsv configuration
+# =============================================================================
+# Copy this file to /etc/promcsv/config.yaml and adjust it.
+# Validate your changes with:
+#   promcsv -c /etc/promcsv/config.yaml --validate-config
+#
+# Notes:
+# - Durations are strings with a unit suffix: s, m, h or d
+#   (examples: "30s", "5m", "2h", "7d").
+# - Unknown keys are rejected at startup with a did-you-mean hint,
+#   so typos cannot silently fall back to defaults.
+# - Configuration changes require a service restart.
+# =============================================================================
+
+# How often to scrape all targets.
+# Cycles are aligned to the wall clock: a 5m interval fires at :00, :05, :10...
+# Minimum: 1s.
+scrape_interval: 5m
+
+# HTTP timeout for a single target scrape.
+# Must be smaller than scrape_interval.
+scrape_timeout: 10s
+
+# How long CSV files are kept on disk (in ready/ and uploaded/).
+# Older files are deleted. This bounds disk usage even when uploads fail.
+retention: 7d
+
+# Root directory for all output.
+# promcsv creates tmp/, ready/, uploaded/, status.json and .lock inside it.
+# Must be writable by the service user.
+output_dir: /var/data/promcsv
+
+log:
+  # Log verbosity. One of: DEBUG, INFO, WARNING, ERROR.
+  level: INFO
+
+  # Log file path. Recommended: leave commented out.
+  # When commented out, logs go to stdout and journald captures them
+  # (view with: journalctl -u promcsv).
+  # When set, also install promcsv.logrotate as /etc/logrotate.d/promcsv.
+  # path: /var/log/promcsv/promcsv.log
+
+csv:
+  # Field separator. A single character; `"` and newline are not allowed.
+  # Fields that contain the separator are quoted (standard CSV rules), so
+  # consumers should use a real CSV parser or pick a separator that never
+  # appears in the data.
+  delimiter: ","
+
+  # Timestamp format for the first CSV column:
+  #   iso8601 -> "2026-07-21T10:15:00Z" (UTC)
+  #   epoch   -> Unix seconds, e.g. 1784974500
+  timestamp_format: iso8601
+
+  # Compression of the generated files:
+  #   none -> plain .csv files
+  #   gzip -> compressed .csv.gz files
+  # Changing this later is safe; ready/ may temporarily hold both types.
+  compress: none
+
+metric_filters:
+  # Metrics to drop, as regular expressions.
+  # Each pattern is matched against the metric name; a row is dropped when
+  # any pattern matches. Use ^ to match from the start of the name.
+  exclude:
+    - "^python_"
+    - "^process_"
+
+# The endpoints to scrape. Each target produces its own CSV file per cycle;
+# files are never combined.
+#   label: unique name; used in the filename and the remote path.
+#          Allowed characters: letters, digits, dot, underscore, hyphen.
+#   url:   full metrics URL (http:// or https://).
+targets:
+  - label: app-1
+    url: http://127.0.0.1:9100/metrics
+  - label: app-2
+    url: http://127.0.0.2:9100/metrics
+  - label: app-3
+    url: http://127.0.0.3:9100/metrics
+
+upload:
+  # Where finished CSV files are delivered:
+  #   none -> no upload; files stay in ready/ until retention deletes them
+  #           (consumers can collect them from there).
+  #   s3   -> upload to an S3 bucket, then move the file to uploaded/.
+  #           Requires boto3 (pip install boto3).
+  #   sftp -> upload to an SFTP server, then move the file to uploaded/.
+  #           Requires paramiko (pip install paramiko).
+  target: none
+
+  # Directory structure on the remote side (applies to s3 and sftp):
+  #   flat       -> all files directly under the prefix / remote_dir.
+  #                 Safe: every filename starts with its target label.
+  #   per-target -> one subdirectory per target, e.g. .../app-1/<filename>.
+  layout: flat
+
+  # Settings for target: s3.
+  # Credentials NEVER go in this file; use the standard AWS credential
+  # chain (environment variables, instance profile - see README).
+  # s3:
+  #   # Bucket name (required).
+  #   bucket: my-metrics-bucket
+  #
+  #   # Key prefix inside the bucket. A trailing "/" is added if missing.
+  #   prefix: metrics/site-a
+  #
+  #   # AWS region. Required unless endpoint_url is set.
+  #   region: eu-west-1
+  #
+  #   # Endpoint of a non-AWS S3-compatible service (MinIO, Ceph, ...).
+  #   endpoint_url: https://s3.example.internal:9000
+  #
+  #   # Server-side encryption: AES256 or aws:kms.
+  #   sse: AES256
+  #
+  #   # KMS key id, alias or ARN. Only valid together with sse: aws:kms.
+  #   kms_key_id: alias/metrics-key
+  #
+  #   # S3 storage class, passed through as-is.
+  #   storage_class: STANDARD_IA
+
+  # Settings for target: sftp.
+  # Passwords NEVER go in this file; instead of key_file, set the
+  # PROMCSV_SFTP_PASSWORD environment variable in /etc/promcsv/env
+  # (see README).
+  # sftp:
+  #   # Server address (required).
+  #   host: sftp.example.com
+  #
+  #   # Server port. Default: 22.
+  #   port: 22
+  #
+  #   # Login user (required).
+  #   username: metrics
+  #
+  #   # Private key for authentication (recommended).
+  #   # Omit to use the PROMCSV_SFTP_PASSWORD environment variable instead.
+  #   key_file: /etc/promcsv/sftp_key
+  #
+  #   # Remote directory the files are uploaded to (required).
+  #   remote_dir: /upload/metrics
+  #
+  #   # known_hosts file for strict host key verification (required).
+  #   known_hosts: /etc/promcsv/known_hosts

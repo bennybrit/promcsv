@@ -1,0 +1,121 @@
+# HELP pgwc_kafka_messages_consumed_total Total number of messages consumed by Kafka
+# TYPE pgwc_kafka_messages_consumed_total counter
+pgwc_kafka_messages_consumed_total{message_type="PGW_HEARTBEAT_REQUEST",topic="ggsn_cp_exclusive"} 5
+pgwc_kafka_messages_consumed_total{message_type="DELETE_UP_SESSION_RESPONSE",topic="ggsn_cp_exclusive"} 1
+pgwc_kafka_messages_consumed_total{message_type="authenticate_pdp_context",topic="ggsn_cp_exclusive"} 1
+pgwc_kafka_messages_consumed_total{message_type="CREATE_GTPU_SESSION_RESPONSE",topic="ggsn_cp_exclusive"} 1
+# HELP pgwc_kafka_messages_processed_total Total number of messages processed successfully by Kafka
+# TYPE pgwc_kafka_messages_processed_total counter
+pgwc_kafka_messages_processed_total{message_type="PGW_HEARTBEAT_REQUEST",topic="ggsn_cp_exclusive"} 5
+pgwc_kafka_messages_processed_total{message_type="DELETE_UP_SESSION_RESPONSE",topic="ggsn_cp_exclusive"} 1
+pgwc_kafka_messages_processed_total{message_type="authenticate_pdp_context",topic="ggsn_cp_exclusive"} 1
+pgwc_kafka_messages_processed_total{message_type="CREATE_GTPU_SESSION_RESPONSE",topic="ggsn_cp_exclusive"} 1
+# HELP pgwc_kafka_messages_produced_total Total number of messages produced by Kafka
+# TYPE pgwc_kafka_messages_produced_total counter
+pgwc_kafka_messages_produced_total{failure_reason="none",message_type="PGW_HEARTBEAT_REQUEST",status="success",topic="ggsn_cp_exclusive"} 5
+pgwc_kafka_messages_produced_total{failure_reason="none",message_type="GxCreateSessionRequest",status="success",topic="DPI_Process"} 1
+pgwc_kafka_messages_produced_total{failure_reason="none",message_type="authenticate_pdp_context",status="success",topic="DP"} 1
+pgwc_kafka_messages_produced_total{failure_reason="none",message_type="delete_pdp_context",status="success",topic="DP"} 1
+pgwc_kafka_messages_produced_total{failure_reason="none",message_type="DELETE_UP_SESSION",status="success",topic="ggsn_up_exclusive"} 1
+pgwc_kafka_messages_produced_total{failure_reason="none",message_type="CREATE_GTPU_SESSION",status="success",topic="tun0"} 1
+# HELP pgwc_database_operations_total Total number of database operations performed
+# TYPE pgwc_database_operations_total counter
+pgwc_database_operations_total{operation="bulk_upsert"} 1
+pgwc_database_operations_total{operation="bulk_delete"} 2
+pgwc_database_operations_total{operation="bulk_select"} 2
+pgwc_database_operations_total{operation="select"} 4
+pgwc_database_operations_total{operation="upsert"} 3
+# HELP pgwc_database_lookups_total Total number of database lookups performed
+# TYPE pgwc_database_lookups_total counter
+pgwc_database_lookups_total{lookup_type="bearer_id_to_main",result="not_found"} 1
+pgwc_database_lookups_total{lookup_type="session_id_to_main",result="found"} 1
+pgwc_database_lookups_total{lookup_type="remote_fteid_to_main",result="found"} 1
+pgwc_database_lookups_total{lookup_type="main_doc",result="not_found"} 1
+pgwc_database_lookups_total{lookup_type="remote_fteid_to_main",result="not_found"} 1
+pgwc_database_lookups_total{lookup_type="dn_to_main",result="not_found"} 1
+pgwc_database_lookups_total{lookup_type="main_doc",result="found"} 1
+pgwc_database_lookups_total{lookup_type="dn_to_main",result="found"} 1
+pgwc_database_lookups_total{lookup_type="bearer_id_to_main",result="found"} 1
+# HELP pgwc_echo_requests_total Number of echo requests
+# TYPE pgwc_echo_requests_total counter
+pgwc_echo_requests_total{interface="127.0.0.15"} 0
+# HELP pgwc_s5c_in_packets_total Total number of packets read
+# TYPE pgwc_s5c_in_packets_total counter
+pgwc_s5c_in_packets_total{interface="127.0.0.15"} 2
+# HELP pgwc_s5c_in_bytes_total Total number of bytes read
+# TYPE pgwc_s5c_in_bytes_total counter
+pgwc_s5c_in_bytes_total{interface="127.0.0.15"} 244
+# HELP pgwc_s5c_out_packets_total Total number of packets written
+# TYPE pgwc_s5c_out_packets_total counter
+pgwc_s5c_out_packets_total{interface="127.0.0.15"} 2
+# HELP pgwc_s5c_failed_out_packets_total Total number of packets written that failed
+# TYPE pgwc_s5c_failed_out_packets_total counter
+pgwc_s5c_failed_out_packets_total{interface="127.0.0.15"} 0
+# HELP pgwc_s5c_out_bytes_total Total number of bytes written
+# TYPE pgwc_s5c_out_bytes_total counter
+pgwc_s5c_out_bytes_total{interface="127.0.0.15"} 135
+# HELP pgwc_s5c_dropped_no_buffers_packets_total Total number of packets dropped due to no buffers
+# TYPE pgwc_s5c_dropped_no_buffers_packets_total counter
+pgwc_s5c_dropped_no_buffers_packets_total{interface="127.0.0.15"} 0
+# HELP pgwc_in_gtp_retransmission_requests_total Number of incoming retransmission requests received
+# TYPE pgwc_in_gtp_retransmission_requests_total counter
+pgwc_in_gtp_retransmission_requests_total{have_response="false",interface="127.0.0.15"} 0
+pgwc_in_gtp_retransmission_requests_total{have_response="true",interface="127.0.0.15"} 0
+# HELP pgwc_out_gtp_retransmission_requests_total Number of retransmit requests sent
+# TYPE pgwc_out_gtp_retransmission_requests_total counter
+pgwc_out_gtp_retransmission_requests_total{interface="127.0.0.15"} 0
+# HELP pgwc_active_sessions Number of active sessions
+# TYPE pgwc_active_sessions gauge
+pgwc_active_sessions{apn="internet",generation="4G"} 0
+# HELP pgwc_create_session_tx_seconds Create Session request histogram
+# TYPE pgwc_create_session_tx_seconds histogram
+pgwc_create_session_tx_seconds_count 1
+pgwc_create_session_tx_seconds_sum 1.418193
+pgwc_create_session_tx_seconds_bucket{le="0.01"} 0
+pgwc_create_session_tx_seconds_bucket{le="0.05"} 0
+pgwc_create_session_tx_seconds_bucket{le="0.1"} 0
+pgwc_create_session_tx_seconds_bucket{le="0.2"} 0
+pgwc_create_session_tx_seconds_bucket{le="0.5"} 0
+pgwc_create_session_tx_seconds_bucket{le="1"} 0
+pgwc_create_session_tx_seconds_bucket{le="2"} 1
+pgwc_create_session_tx_seconds_bucket{le="+Inf"} 1
+# HELP pgwc_dp_auth_seconds DP Authenticate PDP Context histogram
+# TYPE pgwc_dp_auth_seconds histogram
+pgwc_dp_auth_seconds_count 1
+pgwc_dp_auth_seconds_sum 1.377879
+pgwc_dp_auth_seconds_bucket{le="0.01"} 0
+pgwc_dp_auth_seconds_bucket{le="0.05"} 0
+pgwc_dp_auth_seconds_bucket{le="0.1"} 0
+pgwc_dp_auth_seconds_bucket{le="0.2"} 0
+pgwc_dp_auth_seconds_bucket{le="0.5"} 0
+pgwc_dp_auth_seconds_bucket{le="1"} 0
+pgwc_dp_auth_seconds_bucket{le="2"} 1
+pgwc_dp_auth_seconds_bucket{le="5"} 1
+pgwc_dp_auth_seconds_bucket{le="+Inf"} 1
+# HELP pgwc_create_gtpu_session_seconds Create GTPU session histogram
+# TYPE pgwc_create_gtpu_session_seconds histogram
+pgwc_create_gtpu_session_seconds_count 1
+pgwc_create_gtpu_session_seconds_sum 0.037723
+pgwc_create_gtpu_session_seconds_bucket{le="0.01"} 0
+pgwc_create_gtpu_session_seconds_bucket{le="0.05"} 1
+pgwc_create_gtpu_session_seconds_bucket{le="0.1"} 1
+pgwc_create_gtpu_session_seconds_bucket{le="0.2"} 1
+pgwc_create_gtpu_session_seconds_bucket{le="0.5"} 1
+pgwc_create_gtpu_session_seconds_bucket{le="1"} 1
+pgwc_create_gtpu_session_seconds_bucket{le="2"} 1
+pgwc_create_gtpu_session_seconds_bucket{le="+Inf"} 1
+# HELP pgwc_session_duration_seconds Session duration histogram
+# TYPE pgwc_session_duration_seconds histogram
+pgwc_session_duration_seconds_count 1
+pgwc_session_duration_seconds_sum 201.136996
+pgwc_session_duration_seconds_bucket{le="0.1"} 0
+pgwc_session_duration_seconds_bucket{le="1"} 0
+pgwc_session_duration_seconds_bucket{le="5"} 0
+pgwc_session_duration_seconds_bucket{le="10"} 0
+pgwc_session_duration_seconds_bucket{le="60"} 0
+pgwc_session_duration_seconds_bucket{le="3600"} 1
+pgwc_session_duration_seconds_bucket{le="86400"} 1
+pgwc_session_duration_seconds_bucket{le="+Inf"} 1
+# HELP pgwc_node Process info
+# TYPE pgwc_node gauge
+pgwc_node_info{commit="41489d47",node_type="PGW-C"} 1

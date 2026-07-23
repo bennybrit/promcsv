@@ -1,0 +1,3 @@
+"""promcsv - scrape Prometheus endpoints and export per-target CSV files."""
+
+__version__ = "1.3.0"
