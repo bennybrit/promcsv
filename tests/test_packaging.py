@@ -10,6 +10,8 @@ import re
 import tomllib
 from pathlib import Path
 
+import pytest
+
 import promcsv
 from promcsv.config import load_config
 
@@ -131,3 +133,78 @@ def test_spec_changelog_weekdays_match_dates():
     for claimed_day, date_str in entries:
         actual_day = datetime.strptime(date_str, "%b %d %Y").strftime("%a")
         assert claimed_day == actual_day, f"{date_str} is a {actual_day}, not {claimed_day}"
+
+
+# --- release guard (packaging/check_tag_version.py) --------------------------
+
+
+GUARD = REPO / "packaging" / "check_tag_version.py"
+
+
+def _run_guard(*args, cwd=None):
+    import subprocess
+    import sys
+
+    return subprocess.run(
+        [sys.executable, str(GUARD), *args], capture_output=True, text=True, cwd=cwd
+    )
+
+
+def test_guard_accepts_matching_tag():
+    r = _run_guard(f"v{promcsv.__version__}")
+    assert r.returncode == 0, r.stderr
+    assert "release guard OK" in r.stdout
+
+
+def test_guard_rejects_version_mismatch():
+    r = _run_guard("v0.0.1")
+    assert r.returncode == 1
+    assert "does not match pyproject version" in r.stderr
+
+
+@pytest.mark.parametrize("tag", ["1.2.3", "v1.2", "v1.2.3.4", "release-1", ""])
+def test_guard_rejects_malformed_tags(tag):
+    r = _run_guard(tag)
+    assert r.returncode == 1
+    assert "malformed tag" in r.stderr
+
+
+def _scratch_repo(tmp_path, version="9.9.9"):
+    """Git repo with main at M2 and a stray branch commit S never merged."""
+    import subprocess
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "pyproject.toml").write_text(
+        f'[project]\nname = "x"\nversion = "{version}"\n', encoding="utf-8"
+    )
+    git = lambda *a: subprocess.run(  # noqa: E731
+        ["git", *a], cwd=repo, capture_output=True, text=True, check=True
+    )
+    git("init", "-q", "-b", "main")
+    git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "M1")
+    git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "M2")
+    git("checkout", "-q", "-b", "stray", "main~1")
+    git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "S")
+    return repo, git
+
+
+def test_guard_ancestor_pass(tmp_path):
+    repo, git = _scratch_repo(tmp_path)
+    git("checkout", "-q", "main~1")  # M1: an ancestor of main
+    r = _run_guard(
+        "v9.9.9", "--pyproject", str(repo / "pyproject.toml"),
+        "--require-ancestor-of", "main", cwd=repo,
+    )
+    assert r.returncode == 0, r.stderr
+
+
+def test_guard_ancestor_fail(tmp_path):
+    repo, git = _scratch_repo(tmp_path)
+    git("checkout", "-q", "stray")  # S: never reached main
+    r = _run_guard(
+        "v9.9.9", "--pyproject", str(repo / "pyproject.toml"),
+        "--require-ancestor-of", "main", cwd=repo,
+    )
+    assert r.returncode == 1
+    assert "not an ancestor" in r.stderr

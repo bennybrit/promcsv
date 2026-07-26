@@ -1,5 +1,6 @@
 # promcsv
 
+[![CI](https://github.com/bennybrit/promcsv/actions/workflows/ci.yml/badge.svg)](https://github.com/bennybrit/promcsv/actions/workflows/ci.yml)
 [![PyPI version](https://img.shields.io/pypi/v/promcsv)](https://pypi.org/project/promcsv/)
 [![Python versions](https://img.shields.io/pypi/pyversions/promcsv)](https://pypi.org/project/promcsv/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green)](https://github.com/bennybrit/promcsv/blob/v1.4.1/LICENSE)
@@ -230,3 +231,23 @@ pytest -q -m "not slow" --cov=promcsv --cov-branch --cov-report=term-missing   #
 
 To build the RPM or the wheel, see the Build section - neither needs the
 virtualenv or the test dependencies.
+
+### Releasing
+
+Releases are fully automated by GitHub Actions on tag push:
+
+```sh
+# 1. bump the version in pyproject.toml, src/promcsv/__init__.py and the RPM
+#    spec (new changelog entry), and update the two tag-pinned README links -
+#    the test suite fails if any of these is missed
+# 2. then:
+git commit -am "promcsv vX.Y.Z: ..."
+git tag vX.Y.Z
+git push origin main vX.Y.Z
+```
+
+The release workflow verifies the tag (matches the version, commit is on
+main), runs the full test suite, builds the wheel/sdist and the RPM (in a
+Rocky Linux 8 container), publishes to PyPI via Trusted Publishing (after the
+required environment approval), and creates the GitHub release with the wheel
+and RPM attached. The manual Build instructions above remain as a fallback.
