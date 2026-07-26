@@ -1,7 +1,5 @@
-include promcsv.service
-include promcsv.logrotate
-include config.example.yaml
 include LICENSE
+recursive-include src/promcsv/data *
 recursive-include packaging *
 recursive-include tests *.py *.prom
 global-exclude __pycache__ *.py[cod]

@@ -295,3 +295,59 @@ def test_validate_config_reports_default_layout_sftp(write_config, monkeypatch, 
     path = write_config({"upload": {"target": "sftp", "sftp": SFTP_SECTION}})
     assert main(["-c", str(path), "--validate-config"]) == 0
     assert "layout=flat" in capsys.readouterr().out
+
+
+# --- v1.4.0: --print-* flags -------------------------------------------------
+
+
+def test_print_config_roundtrips_through_validator(tmp_path, capsys):
+    assert main(["--print-config"]) == 0
+    out = capsys.readouterr().out
+    cfg_path = tmp_path / "printed.yaml"
+    cfg_path.write_text(out, encoding="utf-8")
+    from promcsv.config import load_config
+
+    cfg = load_config(cfg_path)
+    assert [t.label for t in cfg.targets] == ["app-1", "app-2", "app-3"]
+
+
+def test_print_unit_contents(capsys):
+    assert main(["--print-unit"]) == 0
+    out = capsys.readouterr().out
+    assert "Type=notify" in out
+    assert "ExecStart=/usr/local/bin/promcsv" in out  # wheel-correct path, printed verbatim
+
+
+def test_print_logrotate_contents(capsys):
+    assert main(["--print-logrotate"]) == 0
+    assert "/var/log/promcsv" in capsys.readouterr().out
+
+
+def test_print_env_safe_template(capsys):
+    assert main(["--print-env"]) == 0
+    out = capsys.readouterr().out
+    for placeholder in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "PROMCSV_SFTP_PASSWORD"):
+        assert placeholder in out
+    active = [ln for ln in out.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+    assert active == []
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["--print-config", "--print-unit"],
+        ["--print-config", "--once"],
+        ["--print-env", "--validate-config"],
+        ["--once", "--validate-config"],
+    ],
+)
+def test_mode_flags_mutually_exclusive(argv):
+    with pytest.raises(SystemExit) as e:
+        main(argv)
+    assert e.value.code == 2  # one uniform argparse rule, no precedence
+
+
+def test_print_flag_ignores_config_entirely(tmp_path, capsys):
+    # -c points at a nonexistent file: proof the config is never read
+    assert main(["-c", str(tmp_path / "nope.yaml"), "--print-env"]) == 0
+    assert "PROMCSV_SFTP_PASSWORD" in capsys.readouterr().out

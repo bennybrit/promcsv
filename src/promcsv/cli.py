@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import faulthandler
+import importlib.resources
 import logging
 import logging.handlers
 import os
@@ -100,20 +101,60 @@ def print_report(cfg: Config, path: str) -> None:
     print("\n".join(out))
 
 
+# --print-* flag dest -> package-data file it emits verbatim
+_PRINTABLES = {
+    "print_config": "config.example.yaml",
+    "print_unit": "promcsv.service",
+    "print_logrotate": "promcsv.logrotate",
+    "print_env": "env",
+}
+
+
+def _print_resource(name: str) -> int:
+    data = importlib.resources.files("promcsv").joinpath("data", name)
+    sys.stdout.write(data.read_text(encoding="utf-8"))
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="promcsv",
         description="Scrape Prometheus endpoints and export per-target CSV files.",
     )
-    parser.add_argument("-c", "--config", required=True, metavar="FILE", help="path to config YAML")
     parser.add_argument(
+        "-c", "--config", metavar="FILE",
+        help="path to config YAML (required except with --print-* flags)",
+    )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--validate-config", action="store_true", help="validate the config, print a report, exit"
     )
-    parser.add_argument(
+    mode.add_argument(
         "--once", action="store_true", help="run a single scrape cycle and exit (testing / cron fallback)"
+    )
+    mode.add_argument(
+        "--print-config", action="store_true", help="print the example configuration and exit"
+    )
+    mode.add_argument(
+        "--print-unit", action="store_true",
+        help="print the systemd unit and exit (its ExecStart assumes /usr/local/bin/promcsv; "
+             "edit it if 'command -v promcsv' shows a different path)",
+    )
+    mode.add_argument(
+        "--print-logrotate", action="store_true", help="print the logrotate snippet and exit"
+    )
+    mode.add_argument(
+        "--print-env", action="store_true", help="print the /etc/promcsv/env template and exit"
     )
     parser.add_argument("--version", action="version", version=f"promcsv {__version__}")
     args = parser.parse_args(argv)
+
+    for flag, resource in _PRINTABLES.items():
+        if getattr(args, flag):
+            return _print_resource(resource)
+
+    if not args.config:
+        parser.error("the following arguments are required: -c/--config")
 
     try:
         cfg = load_config(args.config)

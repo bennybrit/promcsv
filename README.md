@@ -111,11 +111,12 @@ safe umask:
 sudo sh -c 'umask 022 && python3.12 -m pip install promcsv-*.whl'
 ```
 
-Create the configuration from the example and validate it:
+Create the configuration from the built-in example and validate it (no git
+checkout needed - the files ship inside the package):
 
 ```sh
 install -d -m 0755 /etc/promcsv
-cp config.example.yaml /etc/promcsv/config.yaml    # then edit
+promcsv --print-config > /etc/promcsv/config.yaml    # then edit
 promcsv -c /etc/promcsv/config.yaml --validate-config
 ```
 
@@ -138,12 +139,17 @@ chmod 0750 /etc/promcsv; chmod 0640 /etc/promcsv/config.yaml
 # verify the service user can load the package (catches permission problems)
 sudo -u promcsv /usr/bin/python3.12 -c "import promcsv"   # must print nothing
 
-# unit and log rotation
-cp promcsv.service /usr/lib/systemd/system/
-cp promcsv.logrotate /etc/logrotate.d/promcsv
+# unit, log rotation and credentials template
+promcsv --print-unit > /usr/lib/systemd/system/promcsv.service
+promcsv --print-logrotate > /etc/logrotate.d/promcsv
+promcsv --print-env > /etc/promcsv/env && chmod 0600 /etc/promcsv/env
 systemctl daemon-reload
 systemctl enable --now promcsv
 ```
+
+The printed unit's `ExecStart=` assumes `/usr/local/bin/promcsv`; if
+`command -v promcsv` shows a different path (e.g. a venv), edit `ExecStart=`
+in the installed unit accordingly.
 
 ## CLI
 
@@ -156,7 +162,16 @@ promcsv -c /etc/promcsv/config.yaml [--validate-config | --once]
   exit 0 (valid) or 2 (invalid). Read-only; touches nothing.
 - `--once` - run a single scrape cycle and exit: 0 if at least one target was
   scraped successfully, 1 otherwise. Cron fallback / smoke test.
+- `--print-config` - print the example configuration and exit.
+- `--print-unit` - print the systemd unit and exit. The printed `ExecStart=`
+  assumes `/usr/local/bin/promcsv`; if `command -v promcsv` shows a different
+  path (e.g. a venv), edit `ExecStart=` accordingly.
+- `--print-logrotate` - print the logrotate snippet and exit.
+- `--print-env` - print the `/etc/promcsv/env` template and exit.
 - `--version` - print version and exit.
+
+The `--print-*` flags need no configuration file and are mutually exclusive
+with each other and with `--once`/`--validate-config`.
 
 Exit codes:
 
@@ -265,8 +280,9 @@ upload:
 
 Credentials never go in the YAML - the S3 client uses the standard boto3
 credential chain: environment variables, `~/.aws/credentials`, or an instance
-profile / IAM role. For environment variables, create `/etc/promcsv/env`
-(mode 0600, owned by root):
+profile / IAM role. For environment variables, uncomment the placeholders in
+`/etc/promcsv/env` (installed by the RPM; on wheel installs create it with
+`promcsv --print-env`; keep it mode 0600, root-owned):
 
 ```sh
 AWS_ACCESS_KEY_ID=AKIA...
@@ -321,8 +337,9 @@ at that moment. Verify the fingerprint out-of-band with the server owner
 (`ssh-keygen -lf /etc/promcsv/known_hosts`) before trusting it - strict
 verification is only as strong as this first capture.
 
-Password auth alternative: omit `key_file` and append
-`PROMCSV_SFTP_PASSWORD=...` to `/etc/promcsv/env` (mode 0600, root-owned;
+Password auth alternative: omit `key_file` and uncomment
+`PROMCSV_SFTP_PASSWORD=...` in `/etc/promcsv/env` (installed by the RPM; on
+wheel installs create it with `promcsv --print-env`; mode 0600, root-owned;
 systemd's `EnvironmentFile` delivers it) - never in the YAML.
 
 The uploaded file keeps the exact local name and bytes. Each upload is staged
@@ -418,6 +435,10 @@ Watchdog: the unit sets `WatchdogSec=900`. Watchdog pings are time-driven
   permissions, quota) are skipped and retried each cycle until retention
   removes the file; they are visible as `upload.permanent_failures_pending` in
   `status.json` and in the logs.
+- **Upgrade the RPM, never reinstall it.** `dnf upgrade` preserves your edited
+  `/etc/promcsv/config.yaml` and `env` (they are `%config(noreplace)`), but
+  `dnf reinstall` of the same version resets them to the packaged defaults and
+  moves your files to `.rpmsave` - standard RPM behavior, easy to trip over.
 
 ## Development
 

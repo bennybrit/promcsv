@@ -11,7 +11,7 @@
 %undefine __brp_python_bytecompile
 
 Name:           python3.12-promcsv
-Version:        1.3.0
+Version:        1.4.0
 Release:        1%{?dist}
 Summary:        Scrape Prometheus endpoints and export per-target CSV files
 License:        Apache-2.0
@@ -53,11 +53,12 @@ python3.12 RPMs on EL8; install them with pip when used:
     --root %{buildroot} --prefix /usr pkgdist/*.whl
 %{python3} -m compileall -q -s %{buildroot} %{buildroot}%{sitelib}/%{srcname}
 
-install -D -m 0640 config.example.yaml %{buildroot}%{_sysconfdir}/promcsv/config.yaml
+install -D -m 0640 src/promcsv/data/config.example.yaml %{buildroot}%{_sysconfdir}/promcsv/config.yaml
 install -d %{buildroot}%{_unitdir}
-sed 's|/usr/local/bin/promcsv|%{_bindir}/promcsv|' promcsv.service \
+sed 's|/usr/local/bin/promcsv|%{_bindir}/promcsv|' src/promcsv/data/promcsv.service \
     > %{buildroot}%{_unitdir}/promcsv.service
-install -D -m 0644 promcsv.logrotate %{buildroot}%{_sysconfdir}/logrotate.d/promcsv
+install -D -m 0644 src/promcsv/data/promcsv.logrotate %{buildroot}%{_sysconfdir}/logrotate.d/promcsv
+install -D -m 0600 src/promcsv/data/env %{buildroot}%{_sysconfdir}/promcsv/env
 install -d %{buildroot}/var/data/promcsv
 
 %pre
@@ -84,11 +85,17 @@ exit 0
 %{sitelib}/%{srcname}-%{version}.dist-info/
 %dir %attr(0750,root,promcsv) %{_sysconfdir}/promcsv
 %config(noreplace) %attr(0640,root,promcsv) %{_sysconfdir}/promcsv/config.yaml
+%config(noreplace) %attr(0600,root,root) %{_sysconfdir}/promcsv/env
 %config(noreplace) %{_sysconfdir}/logrotate.d/promcsv
 %{_unitdir}/promcsv.service
 %dir %attr(0750,promcsv,promcsv) /var/data/promcsv
 
 %changelog
+* Thu Jul 24 2026 Benny Brit <benny.brit@gmail.com> - 1.4.0-1
+- Ship deployment files as package data with CLI --print-config/--print-unit/
+  --print-logrotate/--print-env flags (self-sufficient wheel installs)
+- Install /etc/promcsv/env credentials template (0600, noreplace)
+
 * Wed Jul 23 2026 Benny Brit <benny.brit@gmail.com> - 1.3.0-1
 - Initial RPM packaging (python3.12-promcsv) for Rocky/RHEL 8+
 - Delivers CLI, systemd unit, logrotate snippet and /etc/promcsv/config.yaml

@@ -15,11 +15,12 @@ from promcsv.config import load_config
 
 REPO = Path(__file__).resolve().parents[1]
 SPEC = REPO / "packaging" / "python3.12-promcsv.spec"
-UNIT = REPO / "promcsv.service"
+DATA = REPO / "src" / "promcsv" / "data"
+UNIT = DATA / "promcsv.service"
 
 
 def test_example_config_always_validates():
-    cfg = load_config(REPO / "config.example.yaml")
+    cfg = load_config(DATA / "config.example.yaml")
     assert [t.label for t in cfg.targets] == ["app-1", "app-2", "app-3"]
     assert cfg.upload.target == "none"
     assert cfg.upload.layout == "flat"
@@ -56,3 +57,26 @@ def test_unit_file_operational_invariants():
     assert "User=promcsv" in unit
     assert "EnvironmentFile=-/etc/promcsv/env" in unit
     assert "ReadWritePaths=/var/data/promcsv" in unit
+
+
+def test_package_data_readable_via_importlib_resources():
+    """Guards the package-data wiring in any install mode (editable, wheel, zip)."""
+    from importlib.resources import files
+
+    data = files("promcsv").joinpath("data")
+    for name in ("config.example.yaml", "promcsv.service", "promcsv.logrotate", "env"):
+        assert data.joinpath(name).read_text(encoding="utf-8")
+
+
+def test_env_template_is_safe_by_default():
+    env = (DATA / "env").read_text(encoding="utf-8")
+    for placeholder in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "PROMCSV_SFTP_PASSWORD"):
+        assert placeholder in env
+    active = [ln for ln in env.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+    assert active == []  # nothing may be uncommented in the shipped template
+
+
+def test_spec_installs_env_file_noreplace_0600():
+    spec = SPEC.read_text()
+    assert "install -D -m 0600 src/promcsv/data/env" in spec
+    assert "%config(noreplace) %attr(0600,root,root) %{_sysconfdir}/promcsv/env" in spec
