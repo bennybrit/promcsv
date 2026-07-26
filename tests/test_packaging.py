@@ -117,3 +117,17 @@ def test_readme_doc_links_are_pinned_to_the_release_tag():
     assert f"{pinned}docs/USAGE.md" in readme
     assert f"{pinned}src/promcsv/data/config.example.yaml" in readme
     assert "blob/main/" not in readme  # no rot-prone links
+
+
+def test_spec_changelog_weekdays_match_dates():
+    """rpmbuild warns 'bogus date in %changelog' when the weekday is wrong;
+    validate every entry so it can never ship again."""
+    from datetime import datetime
+
+    entries = re.findall(
+        r"^\* (\w{3}) (\w{3} \d{2} \d{4}) ", SPEC.read_text(), re.MULTILINE
+    )
+    assert entries, "no changelog entries found"
+    for claimed_day, date_str in entries:
+        actual_day = datetime.strptime(date_str, "%b %d %Y").strftime("%a")
+        assert claimed_day == actual_day, f"{date_str} is a {actual_day}, not {claimed_day}"

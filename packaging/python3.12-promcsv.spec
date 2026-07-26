@@ -91,15 +91,15 @@ exit 0
 %dir %attr(0750,promcsv,promcsv) /var/data/promcsv
 
 %changelog
-* Sat Jul 26 2026 Benny Brit <benny.brit@gmail.com> - 1.4.1-1
+* Sun Jul 26 2026 Benny Brit <benny.brit@gmail.com> - 1.4.1-1
 - Documentation restructure: slim README landing page + docs/USAGE.md manual
 
-* Thu Jul 24 2026 Benny Brit <benny.brit@gmail.com> - 1.4.0-1
+* Fri Jul 24 2026 Benny Brit <benny.brit@gmail.com> - 1.4.0-1
 - Ship deployment files as package data with CLI --print-config/--print-unit/
   --print-logrotate/--print-env flags (self-sufficient wheel installs)
 - Install /etc/promcsv/env credentials template (0600, noreplace)
 
-* Wed Jul 23 2026 Benny Brit <benny.brit@gmail.com> - 1.3.0-1
+* Thu Jul 23 2026 Benny Brit <benny.brit@gmail.com> - 1.3.0-1
 - Initial RPM packaging (python3.12-promcsv) for Rocky/RHEL 8+
 - Delivers CLI, systemd unit, logrotate snippet and /etc/promcsv/config.yaml
 - Creates the promcsv service user and /var/data/promcsv on install
