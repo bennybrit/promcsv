@@ -1,8 +1,13 @@
 version: 2
 updates:
   # Keep the SHA-pinned actions alive: Dependabot understands SHA pins and
-  # preserves the trailing version comments. PRs are vetted by CI; no auto-merge.
+  # preserves the trailing version comments. All action bumps arrive as ONE
+  # combined monthly PR; CI vets it, nothing auto-merges.
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      actions:
+        patterns:
+          - "*"
