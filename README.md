@@ -3,7 +3,7 @@
 [![CI](https://github.com/bennybrit/promcsv/actions/workflows/ci.yml/badge.svg)](https://github.com/bennybrit/promcsv/actions/workflows/ci.yml)
 [![PyPI version](https://img.shields.io/pypi/v/promcsv)](https://pypi.org/project/promcsv/)
 [![Python versions](https://img.shields.io/pypi/pyversions/promcsv)](https://pypi.org/project/promcsv/)
-[![License](https://img.shields.io/badge/license-Apache--2.0-green)](https://github.com/bennybrit/promcsv/blob/v1.4.1/LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-green)](https://github.com/bennybrit/promcsv/blob/v1.4.2/LICENSE)
 
 Turn Prometheus metrics into CSV files - and deliver them to S3 or SFTP.
 
@@ -168,10 +168,10 @@ Runtime failures exit 1 and are restarted after `RestartSec`.
 
 ## Documentation
 
-- [Usage guide](https://github.com/bennybrit/promcsv/blob/v1.4.1/docs/USAGE.md) -
+- [Usage guide](https://github.com/bennybrit/promcsv/blob/v1.4.2/docs/USAGE.md) -
   the CSV format specification for consumers, the directory lifecycle, S3 and
   SFTP upload setup, monitoring and alerting, and operational best practices.
-- [Annotated example configuration](https://github.com/bennybrit/promcsv/blob/v1.4.1/src/promcsv/data/config.example.yaml) -
+- [Annotated example configuration](https://github.com/bennybrit/promcsv/blob/v1.4.2/src/promcsv/data/config.example.yaml) -
   every parameter documented in place (also available via
   `promcsv --print-config`).
 
