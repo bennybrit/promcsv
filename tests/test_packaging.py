@@ -80,3 +80,40 @@ def test_spec_installs_env_file_noreplace_0600():
     spec = SPEC.read_text()
     assert "install -D -m 0600 src/promcsv/data/env" in spec
     assert "%config(noreplace) %attr(0600,root,root) %{_sysconfdir}/promcsv/env" in spec
+
+
+USAGE = REPO / "docs" / "USAGE.md"
+README = REPO / "README.md"
+
+
+def test_usage_guide_contains_all_manual_sections():
+    usage = USAGE.read_text(encoding="utf-8")
+    for heading in (
+        "## Configuration",
+        "## CSV format (for consumers)",
+        "## Directory lifecycle",
+        "## S3 upload support",
+        "## SFTP upload support",
+        "## Monitoring and alerting",
+        "## Operational notes and best practices",
+    ):
+        assert heading in usage
+
+
+def test_readme_is_a_landing_page():
+    readme = README.read_text(encoding="utf-8")
+    assert "pip install promcsv" in readme
+    # manual sections must NOT be duplicated in the README (single source: USAGE.md)
+    for heading in ("## CSV format", "## Monitoring and alerting", "## Directory lifecycle"):
+        assert heading not in readme
+
+
+def test_readme_doc_links_are_pinned_to_the_release_tag():
+    """PyPI pages are immutable; their links must point at the matching tag's
+    docs forever. Doubles as a fourth version-consistency check: bumping the
+    version without updating the README links fails here."""
+    readme = README.read_text(encoding="utf-8")
+    pinned = f"blob/v{promcsv.__version__}/"
+    assert f"{pinned}docs/USAGE.md" in readme
+    assert f"{pinned}src/promcsv/data/config.example.yaml" in readme
+    assert "blob/main/" not in readme  # no rot-prone links

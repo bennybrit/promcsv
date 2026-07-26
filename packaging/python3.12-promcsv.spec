@@ -11,7 +11,7 @@
 %undefine __brp_python_bytecompile
 
 Name:           python3.12-promcsv
-Version:        1.4.0
+Version:        1.4.1
 Release:        1%{?dist}
 Summary:        Scrape Prometheus endpoints and export per-target CSV files
 License:        Apache-2.0
@@ -79,7 +79,7 @@ exit 0
 
 %files
 %license LICENSE
-%doc README.md
+%doc README.md docs/USAGE.md
 %{_bindir}/promcsv
 %{sitelib}/%{srcname}/
 %{sitelib}/%{srcname}-%{version}.dist-info/
@@ -91,6 +91,9 @@ exit 0
 %dir %attr(0750,promcsv,promcsv) /var/data/promcsv
 
 %changelog
+* Sat Jul 26 2026 Benny Brit <benny.brit@gmail.com> - 1.4.1-1
+- Documentation restructure: slim README landing page + docs/USAGE.md manual
+
 * Thu Jul 24 2026 Benny Brit <benny.brit@gmail.com> - 1.4.0-1
 - Ship deployment files as package data with CLI --print-config/--print-unit/
   --print-logrotate/--print-env flags (self-sufficient wheel installs)
